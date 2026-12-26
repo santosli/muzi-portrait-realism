@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muzi · 人像去 AI 味"
+  short_description: "默认 C+ 自然摄影，保持人物神态与现场光影协调"
+  default_prompt: "请用 $muzi-portrait-realism 按默认 C+ 自然摄影检查这张人像，保持原来的五官、神态和肤色，只修最明显的一处，同时给我原图和修后版，并简述推荐与取舍。"
