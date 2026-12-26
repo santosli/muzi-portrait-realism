@@ -1,350 +1,388 @@
-# Muzi Portrait Realism · 人像去 AI 味
+# Muzi Portrait Realism
 
-**简体中文** · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-给 Codex 用的人像修图 Skill。先看光从哪里来，再决定脸上哪一处值得改。默认给你原图和一张自然摄影修后版，两张都能留。
+A portable [Agent Skill](https://agentskills.io/specification) for natural portrait editing. Start with the light in the scene, then decide what to retouch. By default, you get the original and one natural-looking edit so you can choose between them.
 
-**36 组对照**　[安装](#安装) · [看修图指令](#修前修后) · [插画转真人](#插画转真人) · [按场景看图](#场景图库) · [选片方法](#选片方法)
+**36 comparisons** · [Install](#install) · [Editing prompts](#editing-prompts) · [Illustration to photo](#illustration-to-photo) · [Gallery](#gallery) · [Choosing a version](#choosing-a-version)
 
-**01　先看鼻尖和右侧脸颊。** 左图两处白光抢眼，右图把反光收柔了。再看嘴唇和珍珠耳钉，光泽还在。
+**01 · Look at the nose and the cheek on the right.** The edit softens two bright spots. The lips and pearl earring still catch the light.
 
-![修前与修后的面部特写。左图鼻尖和脸颊有两处亮斑，右图的高光边缘更柔和。](assets/examples/skin-highlights.jpg)
+![Original on the left and retouched portrait on the right, with softer highlights on the nose and cheek](assets/examples/skin-highlights.jpg)
 
-[自拍与随拍](#自拍与随拍)　[职业头像](#职业头像)　[夜景人像](#夜景人像)　[旅行与街拍](#旅行与街拍)　[角色摄影](#角色摄影)　[合照与纪实](#合照与纪实)
+[Selfies and candid shots](#selfies-and-candid-shots) · [Professional headshots](#professional-headshots) · [Night portraits](#night-portraits) · [Travel and street photography](#travel-and-street-photography) · [Cosplay](#cosplay) · [Couples and documentary portraits](#couples-and-documentary-portraits)
 
-想拿自己的照片试试？装好后，附上图片，把下方这句话发给 Codex。
+After installation, attach a portrait and try this prompt.
 
-> $muzi-portrait-realism 只减弱鼻尖和画面右侧脸颊最亮的两处反光。保留笑意、肤色、唇彩和眼神光。给我修前修后的全图和面部特写。
+> Soften only the two brightest reflections on the nose and the cheek on the right side of the frame. Keep the smile, skin tone, lip gloss and catchlights. Show the original and the edit, both full frame and close up.
 
-## 安装
+<a name="安装"></a>
 
-把这段话发给 Codex 即可。
+## Install
 
-> 请从 https://github.com/santosli/muzi-portrait-realism 安装仓库根目录的 Skill，名称为 muzi-portrait-realism。如果已有同名版本，先告诉我。
+Choose one personal installation path for your client. Run the matching command in a macOS or Linux terminal with Git installed.
 
-也可以用 Git 安装，两种方法任选其一。
+| Client | Personal skill directory | How to start |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `$muzi-portrait-realism` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.agents/skills/` | Describe the portrait edit you want |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `/muzi-portrait-realism` |
+
+**Codex and Gemini CLI** share this installation.
 
 ```sh
 git clone https://github.com/santosli/muzi-portrait-realism.git "$HOME/.agents/skills/muzi-portrait-realism"
 ```
 
-打开新对话，输入 `$muzi-portrait-realism`，附上你有权使用的图片和修改要求。直接修图需要当前工具支持图片编辑。也可以只问「哪里看起来不自然」，先听建议。
+**Claude Code**
 
-## 修前修后
+```sh
+git clone https://github.com/santosli/muzi-portrait-realism.git "$HOME/.claude/skills/muzi-portrait-realism"
+```
 
-本页所有人物均为 AI 生成或重绘。第 01 至 04 组演示单个问题，第 05 组来自日常提示词测试，第 06 组从插画开始。每组附有可以照着改写的指令。点击图片可以看大图。
+For other Agent Skills clients, put the repository in the client's skills directory as `muzi-portrait-realism/` with [SKILL.md](SKILL.md) at its root. Start a fresh session. The optional `agents/openai.yaml` supplies Codex UI metadata only.
 
-### 02　日落下的人像，脸上却像开了闪光灯
+**What works in your setup?** A text model can write prompts from a description. Vision adds photo critique and comparison. Direct retouching requires a connected editor that accepts the source image. The skill does not bundle a model or API key.
 
-| 修前 | 修后 |
+If your app cannot install skills, paste the instructions from [SKILL.md](SKILL.md) into the conversation and use a prompt below. Only attach images you have permission to use.
+
+<a name="修前修后"></a>
+
+## Editing prompts
+
+All portraits on this page were generated or redrawn with AI. Examples 01–04 isolate individual issues, 05 comes from an everyday prompt, and 06 starts with an illustration. Click any image to enlarge it.
+
+### 02 · A sunset portrait that looks like a flash shot
+
+| Before | After |
 | :---: | :---: |
-| ![修前，沙漠日落时人物脸上有强烈的正面白光](assets/examples/sunset-before.webp) | ![修后，脸颊和下颌恢复明暗，金饰仍然明亮](assets/examples/sunset-after.webp) |
+| ![Desert sunset, before](assets/examples/sunset-before.webp) | ![Desert sunset, after](assets/examples/sunset-after.webp) |
 
-看脸和肩膀之间的亮度差。右图减弱了正面补光，额饰、眼妆和项链仍然有各自的光泽。
+Compare the brightness of the face and shoulders. The edit reduces frontal fill while preserving the sheen of the headpiece, eye makeup and necklace.
 
-> $muzi-portrait-realism 收一点脸上的正面白光，让脸和肩膀像在同一片夕阳下。保留肤色、眼妆和金饰的反光。
+> Reduce the white fill on the face so the face and shoulders share the same sunset light. Preserve the skin tone, eye makeup and gold reflections.
 
-### 03　短发边缘像被画了一圈白线
+### 03 · A white outline around short hair
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![修前，主厨的黑色短发有一圈连续的亮边](assets/examples/chef-before.webp) | ![修后，左上方几缕头发接住逆光，右侧自然变暗](assets/examples/chef-after.webp) |
+| ![Chef in a kitchen, before](assets/examples/chef-before.webp) | ![Chef in a kitchen, after](assets/examples/chef-after.webp) |
 
-从头顶沿着发际线看到耳侧。左图整圈都亮，右图只有左上方几缕碎发接住了光。脸上的痣、胡茬和笑意都还在。
+Follow the hairline down to the ears. In the edit, only a few strands at the upper left catch the backlight. The mole, stubble and smile are still there.
 
-> $muzi-portrait-realism 把发梢连续的白边收掉，保留左上方的逆光和细碎头发。别动发型、胡茬和表情。
+> Remove the continuous white rim around the hair. Preserve the backlight from the upper left and the fine stray hairs. Keep the hairstyle, stubble and expression.
 
-### 04　窗边的眼睛里，映着两圈灯
+### 04 · Ring lights in a window portrait
 
-![左侧为窗边人像。右侧从上到下为原图、要求眼睛更有神、指定窗户反光的眼部放大。](assets/examples/window-catchlights.jpg)
+![Window portrait with three eye details showing the original, a generic brighter-eye prompt and a window reflection](assets/examples/window-catchlights.jpg)
 
-看右边三行。第一行是原图。说「更有神」之后，第二行的睫毛也变长了。第三行直接指定窗光，眼睛保留了原本放松的神态。
+Read the close-ups from top to bottom. The original shows two white rings. Asking for “more expressive eyes” also lengthened the lashes. Specifying the window reflection kept the relaxed expression.
 
-> $muzi-portrait-realism 把眼睛里的白色圆环换成画面左侧窗户映进来的一小块柔光。保持视线和眼睛开合，别加长睫毛。
+> Replace the white rings in the eyes with a small, soft reflection from the window on the left. Keep the gaze, eyelid position and lash length unchanged.
 
-### 05　古堡外的逆光，怎样落在不同材质上？
+### 05 · Backlight on hair, fur and metal
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![修前，灰色古堡前的红发骑士](assets/examples/knight-before.webp) | ![修后，斜光勾出红发、毛领和护肩的边缘](assets/examples/knight-after.webp) |
+| ![Knight outside a castle, before](assets/examples/knight-before.webp) | ![Knight outside a castle, after](assets/examples/knight-after.webp) |
 
-这张原图已经很好看了。右图最明显的变化在画面左边，红发透光，毛领亮起一层细绒，金属护肩上只有一小段反光。缩小再看，哪张更像你想拍的那一刻？
+The original already looks good. On the left side of the edited frame, light shines through red hair, picks out fine strands of fur and glints along a short edge of the armor. Zoom out. Which version captures the moment you wanted?
 
-> $muzi-portrait-realism 保留抬头的角度、握剑的手和古堡背景。让同一束斜光落在发梢、毛领和护肩上，按各自的材质表现反光。
+> Keep the tilt of the head, the hand on the sword and the castle behind the subject. Let one angled light catch the hair, fur collar and shoulder armor according to each material.
 
-## 插画转真人
+<a name="插画转真人"></a>
 
-**06　咖啡馆里的托腮肖像**
+## Illustration to photo
 
-| 角色原画 | 真人摄影风重绘 |
+**06 · A café portrait**
+
+| Illustration | Photographic edit |
 | :---: | :---: |
-| ![咖啡馆插画，短发人物靠窗托腮](assets/examples/cafe-before.webp) | ![摄影风重绘，保留托腮姿势、右侧窗户和桌面花瓶](assets/examples/cafe-after.webp) |
+| ![Woman resting her chin on her hand in a café, illustration](assets/examples/cafe-before.webp) | ![Woman resting her chin on her hand in a café, photographic edit](assets/examples/cafe-after.webp) |
 
-除了看脸，还可以用三处细节核对构图。窗户仍在右边，戴表的手仍托着下巴，杯子、笔记本和花瓶的顺序也没变。
+Check three details beyond the face. The window stays on the right, the hand with the watch still supports the chin, and the cup, notebook and vase remain in order.
 
-> $muzi-portrait-realism 把这张插画转成真人摄影风格。保留短发、微抬的眼神和托腮的动作。窗户留在画面右侧，沿用原来的机位和取景。
+> Turn this illustration into a photographic portrait. Keep the short hair, slightly raised gaze and hand under the chin. Preserve the camera angle and framing, with the window on the right.
 
-**想让同一个人换装换景？** 按顺序上传人物、场景和衣服三张参考图，再告诉 Codex 每张图负责什么。
+**Changing the outfit and setting?** Upload three references in order and give each one a specific role.
 
-> $muzi-portrait-realism 图一参考人物长相和体型，图二参考动作和场景，图三只看衣服。让窗光同时落在脸、袖口和书页上。
+> Use image 1 for the person’s face and build, image 2 for the pose and setting, and image 3 for the clothing only. Let the window light fall across the face, cuffs and pages of the book.
 
-## 场景图库
+<a name="场景图库"></a>
 
-这 30 组均为**左图修前，右图修后**。每类先展示一组，点「再看 4 组」可以展开。前三类刻意模拟常见瑕疵，后三类直接用日常提示词生成底图。有些改动很轻，你也可以选原图。
+## Gallery
 
-[自拍与随拍](#自拍与随拍)　[职业头像](#职业头像)　[夜景人像](#夜景人像)　[旅行与街拍](#旅行与街拍)　[角色摄影](#角色摄影)　[合照与纪实](#合照与纪实)
+These 30 pairs show **the original on the left and the edit on the right**. Expand each section for four more examples. The first three categories use deliberately simulated flaws. The last three use everyday prompts. Some changes are subtle, and you may prefer the original.
 
-### 自拍与随拍
+[Selfies and candid shots](#selfies-and-candid-shots) · [Professional headshots](#professional-headshots) · [Night portraits](#night-portraits) · [Travel and street photography](#travel-and-street-photography) · [Cosplay](#cosplay) · [Couples and documentary portraits](#couples-and-documentary-portraits)
 
-**模拟瑕疵** · 地铁里有顶灯，伞下有阴影。让脸的亮度跟着所处的位置走。
+<a name="自拍与随拍"></a>
 
-**07　地铁车厢**　看看鼻翼旁边的阴影，再把脸和脖子放在一起看。右图的亮度更接近了。
+### Selfies and candid shots
 
-| 修前 | 修后 |
+**Simulated flaw** · Compare overhead subway lights with the shade of an umbrella. Does the light on the face fit the scene?
+
+**07 · Subway selfie**  Look at the shadow beside the nose. The face and neck now look like they’re under the same overhead lights.
+
+| Before | After |
 | :---: | :---: |
-| ![地铁车厢，修前](assets/gallery/subway-before.webp) | ![地铁车厢，修后](assets/gallery/subway-after.webp) |
+| ![Subway selfie, before](assets/gallery/subway-before.webp) | ![Subway selfie, after](assets/gallery/subway-after.webp) |
 
 <details>
-<summary>再看 4 组 · 窗边咖啡、雨中撑伞、公园长椅、海边步道</summary>
+<summary>Show 4 more · Coffee by the window, Under an umbrella, Park bench, Seaside walk</summary>
 
-**08　窗边咖啡**　脸颊上的两块白光变柔了。画面左侧的小痣和嘴唇上的亮点仍在。
+**08 · Coffee by the window**  The bright spots on the cheek and nose soften. The small mole on the left and the shine on the lips remain visible.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![窗边咖啡，修前](assets/gallery/coffee-before.webp) | ![窗边咖啡，修后](assets/gallery/coffee-after.webp) |
+| ![Coffee by the window, before](assets/gallery/coffee-before.webp) | ![Coffee by the window, after](assets/gallery/coffee-after.webp) |
 
-**09　雨中撑伞**　伞下的额头暗下来后，眉骨和鼻梁有了起伏。再看握伞的手，肤色也跟着变了。
+**09 · Under an umbrella**  Softening the glare on the forehead brings out the brow and nose. Notice how the light on the hand changes too.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![雨中撑伞，修前](assets/gallery/umbrella-before.webp) | ![雨中撑伞，修后](assets/gallery/umbrella-after.webp) |
+| ![Under an umbrella, before](assets/gallery/umbrella-before.webp) | ![Under an umbrella, after](assets/gallery/umbrella-after.webp) |
 
-**10　公园长椅**　放大看眼睛里的白圈。右图的反光缩小了，眼睑开合也有一点变化。
+**10 · Park bench**  Zoom in on the eyes. The white rings shrink, and the eyelids shift slightly as well.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![公园长椅，修前](assets/gallery/park-before.webp) | ![公园长椅，修后](assets/gallery/park-after.webp) |
+| ![Park bench, before](assets/gallery/park-before.webp) | ![Park bench, after](assets/gallery/park-after.webp) |
 
-**11　海边步道**　沿着短卷发和天空的交界看一圈。右图去掉了发梢外侧那条白线。
+**11 · Seaside walk**  Trace the curls against the sky. The thin white outline disappears.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![海边步道，修前](assets/gallery/coast-before.webp) | ![海边步道，修后](assets/gallery/coast-after.webp) |
+| ![Seaside walk, before](assets/gallery/coast-before.webp) | ![Seaside walk, after](assets/gallery/coast-after.webp) |
 
 </details>
 
-### 职业头像
+<a name="职业头像"></a>
 
-**模拟瑕疵** · 把头像缩小到名片大小再选一次。哪些改动还能看见？
+### Professional headshots
 
-**12　钢琴家**　黑裙和深色琴身衬得左图的脸格外亮。右图保留了眼下、鼻侧和锁骨的阴影。
+**Simulated flaw** · Shrink each portrait to the size of a profile picture. Which changes can you still see?
 
-| 修前 | 修后 |
+**12 · Pianist**  The black dress and piano make the original face look especially bright. The edit restores shadows under the eyes, beside the nose and around the collarbones.
+
+| Before | After |
 | :---: | :---: |
-| ![钢琴家，修前](assets/gallery/pianist-before.webp) | ![钢琴家，修后](assets/gallery/pianist-after.webp) |
+| ![Pianist, before](assets/gallery/pianist-before.webp) | ![Pianist, after](assets/gallery/pianist-after.webp) |
 
 <details>
-<summary>再看 4 组 · 律师、设计师、建筑师、导演</summary>
+<summary>Show 4 more · Lawyer, Designer, Architect, Director</summary>
 
-**13　律师**　正面白光减弱之后，能看清细镜框压在鼻梁上的位置了。
+**13 · Lawyer**  With less frontal glare, you can see where the thin frames rest on the nose.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![律师，修前](assets/gallery/lawyer-before.webp) | ![律师，修后](assets/gallery/lawyer-after.webp) |
+| ![Lawyer, before](assets/gallery/lawyer-before.webp) | ![Lawyer, after](assets/gallery/lawyer-after.webp) |
 
-**14　设计师**　两张的差别很小。放大看瞳孔里的圆环，再对比脸颊上的痣。
+**14 · Designer**  The difference is subtle. Compare the catchlights, then check the mole on the cheek.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![设计师，修前](assets/gallery/designer-before.webp) | ![设计师，修后](assets/gallery/designer-after.webp) |
+| ![Designer, before](assets/gallery/designer-before.webp) | ![Designer, after](assets/gallery/designer-after.webp) |
 
-**15　建筑师**　银发仍然是银发。右图把一条条白线收进发束里，鬓角还能分出深浅。
+**15 · Architect**  The hair stays silver. Bright streaks blend into the hair, with softer transitions at the temples.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![建筑师，修前](assets/gallery/architect-before.webp) | ![建筑师，修后](assets/gallery/architect-after.webp) |
+| ![Architect, before](assets/gallery/architect-before.webp) | ![Architect, after](assets/gallery/architect-after.webp) |
 
-**16　导演**　右图收住鼻尖和颧骨的亮斑，保留嘴唇、耳环和红色西装各自的质感。
+**16 · Director**  The highlights on the nose and cheek soften while the lips, earrings and red jacket retain distinct textures.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![导演，修前](assets/gallery/director-before.webp) | ![导演，修后](assets/gallery/director-after.webp) |
+| ![Director, before](assets/gallery/director-before.webp) | ![Director, after](assets/gallery/director-after.webp) |
 
 </details>
 
-### 夜景人像
+<a name="夜景人像"></a>
 
-**模拟瑕疵** · 找出画面里的灯，再顺着灯的方向看发梢、脸颊和衣领。
+### Night portraits
 
-**17　街灯下的短发**　左上方有一盏暖色路灯。右图靠灯的一侧泛金，另一侧的发梢融进夜色。
+**Simulated flaw** · Find the light source, then follow it across the hair, cheeks and collar.
 
-| 修前 | 修后 |
+**17 · Under a streetlamp**  A warm lamp sits at the upper left. On the right, the hair facing the lamp glows gold and the far side fades into the dark.
+
+| Before | After |
 | :---: | :---: |
-| ![街灯下的短发，修前](assets/gallery/streetlamp-before.webp) | ![街灯下的短发，修后](assets/gallery/streetlamp-after.webp) |
+| ![Under a streetlamp, before](assets/gallery/streetlamp-before.webp) | ![Under a streetlamp, after](assets/gallery/streetlamp-after.webp) |
 
 <details>
-<summary>再看 4 组 · 烛光晚餐、夜市摊主、深夜书桌、霓虹街头</summary>
+<summary>Show 4 more · Candlelit dinner, Night market vendor, At the desk after dark, Neon street</summary>
 
-**18　烛光晚餐**　鼻尖和眼下的冷白亮点淡了，桌上的烛光依旧能照到下巴。
+**18 · Candlelit dinner**  Cool white spots fade from the nose and cheek. The candle still casts a warm glow under the chin.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![烛光晚餐，修前](assets/gallery/candlelight-before.webp) | ![烛光晚餐，修后](assets/gallery/candlelight-after.webp) |
+| ![Candlelit dinner, before](assets/gallery/candlelight-before.webp) | ![Candlelit dinner, after](assets/gallery/candlelight-after.webp) |
 
-**19　夜市摊主**　额头的白光退下来，眼尾的笑纹更清楚。背景摊灯的亮度没有跟着大幅下降。
+**19 · Night market vendor**  Less glare on the forehead reveals smile lines around the eyes. The lights behind the stall stay bright.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![夜市摊主，修前](assets/gallery/vendor-before.webp) | ![夜市摊主，修后](assets/gallery/vendor-after.webp) |
+| ![Night market vendor, before](assets/gallery/vendor-before.webp) | ![Night market vendor, after](assets/gallery/vendor-after.webp) |
 
-**20　深夜书桌**　看右边的台灯，再看耳侧和镜框的暖光。右图的脸暗了一些，眼神仍然清楚。
+**20 · At the desk after dark**  Follow the lamp on the right to the warm reflections on the glasses and ear. The face is darker, but the eyes remain clear.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![深夜书桌，修前](assets/gallery/desklamp-before.webp) | ![深夜书桌，修后](assets/gallery/desklamp-after.webp) |
+| ![At the desk after dark, before](assets/gallery/desklamp-before.webp) | ![At the desk after dark, after](assets/gallery/desklamp-after.webp) |
 
-**21　霓虹街头**　左图的银发几乎每一缕都发亮。右图蓝光主要留在发梢和外套搭扣上。
+**21 · Neon street**  Almost every silver strand glows in the original. The edit concentrates the blue light on the edges of the hair and the jacket hardware.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![霓虹街头，修前](assets/gallery/neon-before.webp) | ![霓虹街头，修后](assets/gallery/neon-after.webp) |
+| ![Neon street, before](assets/gallery/neon-before.webp) | ![Neon street, after](assets/gallery/neon-after.webp) |
 
 </details>
 
-### 旅行与街拍
+<a name="旅行与街拍"></a>
 
-**日常生成** · 把画面拉远，除了脸，也看看光落到哪里，手和脚有没有移动。
+### Travel and street photography
 
-**22　午后琴房**　右图裙子和脸更亮了。对照琴键和谱架上的光斑，能看到两版窗光的差别。
+**Everyday prompt** · Zoom out and check where the light falls. Did the hands or feet move?
 
-| 修前 | 修后 |
+**22 · Afternoon at the piano**  The face and white dress brighten. Compare the patches of light across the keys and music stand.
+
+| Before | After |
 | :---: | :---: |
-| ![午后琴房，修前](assets/gallery/keys-before.webp) | ![午后琴房，修后](assets/gallery/keys-after.webp) |
+| ![Afternoon at the piano, before](assets/gallery/keys-before.webp) | ![Afternoon at the piano, after](assets/gallery/keys-after.webp) |
 
 <details>
-<summary>再看 4 组 · 老式洗衣店、小桥与白伞、米兰拱廊、纽约雨街</summary>
+<summary>Show 4 more · Laundromat, A parasol on the bridge, Milan arcade, Hailing a cab in New York</summary>
 
-**23　老式洗衣店**　沿着画面左边的发带、袖口和牛仔背带看下来，再看她靠着滚筒的那只手。
+**23 · Laundromat**  Follow the light from the red headband to the sleeve and denim strap. Check the hand resting against the washer, too.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![老式洗衣店，修前](assets/gallery/laundry-before.webp) | ![老式洗衣店，修后](assets/gallery/laundry-after.webp) |
+| ![Laundromat, before](assets/gallery/laundry-before.webp) | ![Laundromat, after](assets/gallery/laundry-after.webp) |
 
-**24　小桥与白伞**　右图黄裙上多了几处树影。可以用伞沿、扶栏的手和脚尖核对取景。
+**24 · A parasol on the bridge**  Dappled light appears on the yellow dress. Check the framing against the parasol rim, the hand on the railing and the toes.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![小桥与白伞，修前](assets/gallery/bridge-before.webp) | ![小桥与白伞，修后](assets/gallery/bridge-after.webp) |
+| ![A parasol on the bridge, before](assets/gallery/bridge-before.webp) | ![A parasol on the bridge, after](assets/gallery/bridge-after.webp) |
 
-**25　米兰拱廊**　比较白西装在拱廊阴影里的颜色。两张都保留了迈步的姿势和手袋的位置。
+**25 · Milan arcade**  Compare the white suit in the shade. The stride and the position of the handbag stay consistent.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![米兰拱廊，修前](assets/gallery/milan-before.webp) | ![米兰拱廊，修后](assets/gallery/milan-after.webp) |
+| ![Milan arcade, before](assets/gallery/milan-before.webp) | ![Milan arcade, after](assets/gallery/milan-after.webp) |
 
-**26　纽约雨街**　把视线从皮夹克移到脚边。右图地面上灯光的倒影更连贯，雨丝也没那么明显了。
+**26 · Hailing a cab in New York**  Look down from the leather jacket to the street. Reflections stretch across the pavement, and the rain streaks are less visible.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![纽约雨街，修前](assets/gallery/taxi-before.webp) | ![纽约雨街，修后](assets/gallery/taxi-after.webp) |
+| ![Hailing a cab in New York, before](assets/gallery/taxi-before.webp) | ![Hailing a cab in New York, after](assets/gallery/taxi-after.webp) |
 
 </details>
 
-### 角色摄影
+<a name="角色摄影"></a>
 
-**日常生成** · 这组从摄影风底图出发。试着用服装和道具判断布光是否自然。
+### Cosplay
 
-**27　温室里的月桂女神**　左肩和深色卷发上多了几处透过枝叶的亮光。金叶、花瓣和皮肤的反光各不相同。
+**Everyday prompt** · These start with photographic images. Use the costume and props to judge the lighting.
 
-| 修前 | 修后 |
+**27 · Laurel goddess**  Sunlight filters through the leaves onto the shoulder and dark curls. Gold, petals and skin each catch it differently.
+
+| Before | After |
 | :---: | :---: |
-| ![温室里的月桂女神，修前](assets/gallery/laurel-before.webp) | ![温室里的月桂女神，修后](assets/gallery/laurel-after.webp) |
+| ![Laurel goddess, before](assets/gallery/laurel-before.webp) | ![Laurel goddess, after](assets/gallery/laurel-after.webp) |
 
 <details>
-<summary>再看 4 组 · 漫展机械师、星空占星师、银杏林弓手、红发钟表匠</summary>
+<summary>Show 4 more · Mechanic at a convention, Astrologer, Archer among ginkgo trees, Red-haired watchmaker</summary>
 
-**28　漫展机械师**　比较扳手上的金属亮边和围裙的皮革褶皱。右图的衣料纹路也被重新画过。
+**28 · Mechanic at a convention**  Compare the bright edge of the wrench with the leather apron. Notice that the edit also redraws some of the folds.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![漫展机械师，修前](assets/gallery/mechanic-before.webp) | ![漫展机械师，修后](assets/gallery/mechanic-after.webp) |
+| ![Mechanic at a convention, before](assets/gallery/mechanic-before.webp) | ![Mechanic at a convention, after](assets/gallery/mechanic-after.webp) |
 
-**29　星空占星师**　看星球仪底座和托着它的指尖。右图的暖光更明显，披风仍然是深蓝色。
+**29 · Astrologer**  Watch the base of the glass sphere and the fingers holding it. The reflected light gets warmer while the cloak stays deep blue.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![星空占星师，修前](assets/gallery/stars-before.webp) | ![星空占星师，修后](assets/gallery/stars-after.webp) |
+| ![Astrologer, before](assets/gallery/stars-before.webp) | ![Astrologer, after](assets/gallery/stars-after.webp) |
 
-**30　银杏林弓手**　这次最明显的变化在背景。右图树干和落叶更虚，人物的长弓和靴子仍在画面里。
+**30 · Archer among ginkgo trees**  The biggest change is in the background. The trees and leaves soften, and the bow and boots remain in frame.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![银杏林弓手，修前](assets/gallery/archer-before.webp) | ![银杏林弓手，修后](assets/gallery/archer-after.webp) |
+| ![Archer among ginkgo trees, before](assets/gallery/archer-before.webp) | ![Archer among ginkgo trees, after](assets/gallery/archer-after.webp) |
 
-**31　红发钟表匠**　面颊和卷发偏暖了。放大对比单片眼镜、怀表和丝绒袖口的反光。
+**31 · Red-haired watchmaker**  The cheeks and curls look warmer. Zoom in to compare the reflections on the monocle, pocket watch and velvet cuff.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![红发钟表匠，修前](assets/gallery/timekeeper-before.webp) | ![红发钟表匠，修后](assets/gallery/timekeeper-after.webp) |
+| ![Red-haired watchmaker, before](assets/gallery/timekeeper-before.webp) | ![Red-haired watchmaker, after](assets/gallery/timekeeper-after.webp) |
 
 </details>
 
-### 合照与纪实
+<a name="合照与纪实"></a>
 
-**日常生成** · 两个人同框时看两张脸，手里有东西时看接触的位置。
+### Couples and documentary portraits
 
-**32　海边音乐节**　先看画面左边的落日，再看墨镜。右图镜片里多了一条橙色天际线，两个人的脸也更暖了。
+**Everyday prompt** · Check both expressions in a shared frame. When someone holds an object, look at where the fingers touch it.
 
-| 修前 | 修后 |
+**32 · Seaside music festival**  Look at the sunset on the left, then at the sunglasses. A thin orange horizon appears in the lenses, and both faces pick up warmer light.
+
+| Before | After |
 | :---: | :---: |
-| ![海边音乐节，修前](assets/gallery/festival-before.webp) | ![海边音乐节，修后](assets/gallery/festival-after.webp) |
+| ![Seaside music festival, before](assets/gallery/festival-before.webp) | ![Seaside music festival, after](assets/gallery/festival-after.webp) |
 
 <details>
-<summary>再看 4 组 · 台北夜市、制琴工坊、街边修表铺、陶艺工作室</summary>
+<summary>Show 4 more · Taipei night market, Violin workshop, Watch repair shop, Pottery studio</summary>
 
-**33　台北夜市**　对比两人的笑意和眼镜反光。放大后还能看到奶茶杯上的手指位置。
+**33 · Taipei night market**  Compare the two smiles and the reflections in the glasses. Zoom in to check the fingers around the tea cup.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![台北夜市，修前](assets/gallery/night-market-before.webp) | ![台北夜市，修后](assets/gallery/night-market-after.webp) |
+| ![Taipei night market, before](assets/gallery/night-market-before.webp) | ![Taipei night market, after](assets/gallery/night-market-after.webp) |
 
-**34　制琴工坊**　右图靠近台灯的脸侧、肩头和木琴身都有一层暖光。
+**34 · Violin workshop**  The desk lamp casts warm light across the maker’s cheek, shoulder and unfinished violin.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![制琴工坊，修前](assets/gallery/violin-before.webp) | ![制琴工坊，修后](assets/gallery/violin-after.webp) |
+| ![Violin workshop, before](assets/gallery/violin-before.webp) | ![Violin workshop, after](assets/gallery/violin-after.webp) |
 
-**35　街边修表铺**　从左边的台灯看到镜框和手背。再核对师傅的视线，右侧顾客仍在同一位置。
+**35 · Watch repair shop**  Follow the lamp on the left to the glasses and hands. The watchmaker still looks toward the customer on the right.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![街边修表铺，修前](assets/gallery/watchmaker-before.webp) | ![街边修表铺，修后](assets/gallery/watchmaker-after.webp) |
+| ![Watch repair shop, before](assets/gallery/watchmaker-before.webp) | ![Watch repair shop, after](assets/gallery/watchmaker-after.webp) |
 
-**36　陶艺工作室**　手上的陶泥和碗沿都很清楚。右图左肩亮了一些，嘴角的笑纹还在。
+**36 · Pottery studio**  Clay on the hands and the rim of the bowl stay clear. The shoulder on the left brightens slightly, and the smile lines remain.
 
-| 修前 | 修后 |
+| Before | After |
 | :---: | :---: |
-| ![陶艺工作室，修前](assets/gallery/pottery-before.webp) | ![陶艺工作室，修后](assets/gallery/pottery-after.webp) |
+| ![Pottery studio, before](assets/gallery/pottery-before.webp) | ![Pottery studio, after](assets/gallery/pottery-after.webp) |
 
 </details>
 
-[回到图库目录](#场景图库) · [安装 Skill](#安装)
+[Back to gallery](#gallery) · [Install the skill](#install)
 
-## 选片方法
+<a name="选片方法"></a>
 
-先检查人物、年龄感、姿势和构图，再分开看「像不像现场拍的」和「更喜欢哪张」。如果两项判断冲突，就把两张放在一起复看。你可以保留原图，也可以指定手机随拍或 CCD 直闪的风格。
+## Choosing a version
 
-- [完整工作流程](SKILL.md) · [拍摄方式](references/camera.md) · [局部修改](references/edits.md)
-- [选片规则与 JSON 示例](references/review.md) · [视觉感知研究与适用边界](references/evidence.md)
+Check identity, apparent age, pose and framing first. Then ask two separate questions. Does it look like a photo taken in that setting? Which image would you keep? If the answers differ, compare both again. You can also request a phone snapshot or a direct-flash CCD look.
 
-可选的选片脚本只用 Python 3 标准库，读取已有的评价记录，不读取照片。按照选片规则准备 `ratings.json` 后，在仓库根目录运行以下命令。
+[Core instructions](SKILL.md) are in English. The detailed guides below are in Chinese.
+
+- [Full workflow](references/workflow.md) · [Camera styles](references/camera.md) · [Local edits](references/edits.md)
+- [Selection rules and JSON example](references/review.md) · [Visual perception research and limitations](references/evidence.md)
+
+The optional selection script uses the Python 3 standard library. It reads your ratings and does not inspect photos. Prepare `ratings.json` using the example above, then run this from the repository root.
 
 ```sh
 python3 scripts/select_version.py < ratings.json
 ```
 
-这个 Skill 用于改善画面观感，无法鉴定照片来源。图片由你选择的编辑工具处理，请留意其数据使用范围。
+This skill helps improve how a portrait looks. It cannot verify whether a photo is authentic. Check how your chosen image editor handles uploaded images before using it.
 
-## 许可
+## License
 
-[MIT](LICENSE) · 仅覆盖本仓库发布的内容。引用的第三方资料遵循各自许可。
+[MIT](LICENSE) covers the material released in this repository. Third-party references retain their respective licenses.
